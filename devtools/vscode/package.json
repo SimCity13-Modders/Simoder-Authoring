@@ -1,0 +1,19 @@
+{
+  "name": "simoder-mod-tools",
+  "displayName": "Simoder Mod Tools",
+  "description": "Declarative TOML snippets for Simoder mods.",
+  "version": "0.1.0",
+  "publisher": "simoder",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "contributes": {
+    "snippets": [
+      {
+        "language": "toml",
+        "path": "./snippets.json"
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+/build/
+/target/
+/.analysis/
+/tools/scripts/typescript/node_modules/
+__pycache__/
+*.pyc

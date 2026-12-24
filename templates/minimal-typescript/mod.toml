@@ -1,0 +1,15 @@
+schemaVersion = 2
+format = "simoder.authoring"
+
+[metadata]
+id = "example.minimal.typescript"
+name = "Minimal TypeScript Mod Template"
+author = "Mod Author"
+version = "0.1.0"
+description = "Minimal starter TypeScript-to-JavaScript mod targeting Simoder SDK 0.4.0 (js-ts-beta-v1)"
+
+[scripts]
+language = "typescript"
+entry = "scripts/main.ts"
+memoryMiB = 8
+budgetMs = 2

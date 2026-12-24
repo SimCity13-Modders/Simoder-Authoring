@@ -1,0 +1,6 @@
+# Preserve pinned SDK artifact bytes across checkout platforms.
+/devtools/luau/README.md -text
+/devtools/luau/simoder.d.luau -text
+/devtools/luau/api.d.luau -text
+/devtools/luau/BASE_API.md -text
+/tools/scripts/typescript/simoder.d.ts -text

@@ -1,0 +1,26 @@
+{
+  "Float property patch": {
+    "prefix": "floatpatch",
+    "body": [
+      "[[patches.properties]]",
+      "name = \"${1:propertyName}\"",
+      "type = \"float\"",
+      "operation = \"${2|set,add,subtract,multiply,divide|}\"",
+      "value = ${3:345}"
+    ],
+    "description": "One named scalar float override"
+  },
+  "Documented property alias": {
+    "prefix": "propertyalias",
+    "body": [
+      "[[symbols.properties]]",
+      "name = \"${1:propertyName}\"",
+      "id = \"${2:0x09AE19D7}\"",
+      "source = \"${3:source}\"",
+      "type = \"float\"",
+      "description = \"${4:description}\"",
+      "origin = \"${5|local_alias,registry,reverse_engineering|}\""
+    ],
+    "description": "One explicit symbol with provenance"
+  }
+}

@@ -1,0 +1,7 @@
+# Simoder-Authoring
+
+- [Ownership, preparation and build](README.md): the Rust authoring CLI, templates and boundaries.
+- [Compiler CLI and containment](crates/simoder-authoring/src/lib.rs): `simoder-authoring <src> <cache>`, `--check`, `--stage`.
+- [Base UI TypeScript worker](tools/scripts/typescript/build.mjs): the pinned offline TS/TSX worker and its `ScriptTarget` options.
+- [Compiler containment regressions](tools/scripts/typescript/tests/compiler.test.mjs): the offline tests for that pipeline.
+- [SDK artifact provenance](devtools/SDK-PROVENANCE.md): vendored SDK files and the manifest comparison.

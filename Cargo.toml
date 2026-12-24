@@ -1,0 +1,27 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/simoder-authoring",
+]
+
+[workspace.package]
+version = "0.2.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+hex = "0.4"
+mlua = { version = "0.12", features = ["luau", "vendored", "send", "serde"] }
+parking_lot = "0.12"
+rquickjs = { version = "0.14", default-features = false, features = ["std", "classes", "parallel"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+toml = "0.8"
+walkdir = "2"
+
+[profile.release]
+strip = true
+lto = true

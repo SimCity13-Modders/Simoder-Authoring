@@ -1,0 +1,15 @@
+schemaVersion = 2
+format = "simoder.authoring"
+
+[metadata]
+id = "example.minimal.luau"
+name = "Minimal Luau Mod Template"
+author = "Mod Author"
+version = "0.1.0"
+description = "Minimal starter Luau mod targeting Simoder SDK 0.4.0 (simoder-luau-v1)"
+
+[scripts]
+language = "luau"
+entry = "scripts/main.luau"
+memoryMiB = 4
+budgetMs = 2

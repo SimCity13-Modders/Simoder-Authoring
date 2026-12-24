@@ -1,0 +1,27 @@
+[package]
+name = "simoder-authoring"
+description = "Simoder mod compiler (simoder-build), offline TypeScript-to-JavaScript (QuickJS ES2020) pipeline coordinator, lifecycle checker, and starter template verifier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "simoder-build"
+path = "src/bin/simoder-build.rs"
+
+[dependencies]
+hex.workspace = true
+mlua.workspace = true
+parking_lot.workspace = true
+rquickjs.workspace = true
+simoder-typescript = { path = "../../../Simoder/crates/simoder-typescript" }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+walkdir.workspace = true
+
+[target.'cfg(all(target_arch = "x86", target_os = "windows"))'.dependencies]
+rquickjs = { workspace = true, features = ["bindgen"] }

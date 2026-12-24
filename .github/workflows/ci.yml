@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  verify:
+    name: Verify Windows authoring toolchain
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: Simoder-Authoring
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Simoder-Authoring
+      - uses: actions/checkout@v4
+        with:
+          repository: SimCity13-Modders/Simoder
+          ref: alpha-v0.4.0
+          path: Simoder
+      - uses: actions/checkout@v4
+        with:
+          repository: SimCity13-Modders/Simoder-SDK
+          ref: alpha-v0.4.0
+          path: Simoder-SDK
+      - name: Install Rust toolchain
+        run: rustup default stable
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Run Rust tests
+        run: cargo test --workspace --locked
+      - name: Build release compiler
+        run: cargo build --release --locked -p simoder-authoring
+      - name: Prepare pinned TypeScript toolchain
+        working-directory: Simoder-Authoring/tools/scripts/typescript
+        run: npm ci --no-audit --no-fund
+      - name: Run TypeScript worker tests
+        run: node --test tools/scripts/typescript/tests/compiler.test.mjs
